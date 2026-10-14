@@ -18,9 +18,9 @@
         <h2 class="header__sub-title">Выберите узел, чтобы открыть 3x-ui панель</h2>
       </header>
 
-      <div class="branch__card-list" data-card-list>
+      <div class="branch__card-list" data-card-list data-tab-group>
         <template data-template-card="main">
-          <article class="branch__card card card--main" tabindex="0" data-card-type="main">
+          <article class="branch__card card card--main" tabindex="0" data-card-type="main" data-tab-item data-tab-group="horizontal">
             <div class="card__header">
               <div class="card__title">
                 <h3 class="card__country-code" data-info="title">
@@ -38,12 +38,12 @@
                 <span class="card__meta-item"><b data-info="port">Порт:</b> </span>
               </div>
 
-              <a class="card__open-btn" href="#" target="_blank" data-button="redirect-panel">Открыть панель</a>
+              <a class="card__open-btn" href="#" target="_blank" data-button="redirect-panel" data-tab-item>Открыть панель</a>
             </div>
 
             <footer class="card__footer">
-              <details class="card__setting setting" aria-label="Меню редактирования карточки" data-card="open-setting">
-                <summary class="setting__header">
+              <details class="card__setting setting" aria-label="Меню редактирования карточки" data-card="open-setting" data-tab-group="vertical">
+                <summary class="setting__header" data-tab-item>
                   <svg class="setting__icon setting__icon--menu" aria-hidden="true">
                     <use href="/sprites.svg#menu-ico"></use>
                   </svg>
@@ -53,7 +53,7 @@
                   </svg>
                 </summary>
 
-                <ul class="setting__list" aria-label="Список кнопок для редактирования">
+                <ul class="setting__list" aria-label="Список кнопок для редактирования" inert>
                   <li><button type="button" data-modal-open="edit-auto">Изменить автоматически</button></li>
                   <li><button type="button" data-modal-open="edit-manual">Изменить вручную</button></li>
                   <li><button type="button" data-modal-open="edit-flag">Изменить флаг</button></li>
@@ -64,11 +64,10 @@
         </template>
 
         <template data-template-card="test">
-          <article class="branch__card card card--test" tabindex="0" data-card-type="test">
+          <article class="branch__card card card--test" tabindex="0" data-card-type="test" data-tab-item data-tab-group="horizontal">
             <div class="card__header">
               <div class="card__title">
-                <h3 class="card__country-code" data-info="title">
-                </h3>
+                <h3 class="card__country-code" data-info="title"></h3>
                 <div class="card__description">
                   <svg class="card__icon" aria-hidden="true">
                     <use href="#" data-info="icon"></use>
@@ -78,12 +77,12 @@
             </div>
 
             <div class="card__body">
-              <a class="card__open-btn" href="#" target="_blank" data-button="redirect-panel">Открыть панель</a>
+              <a class="card__open-btn" href="#" target="_blank" data-button="redirect-panel" data-tab-item>Открыть панель</a>
             </div>
 
             <footer class="card__footer">
-              <details class="card__setting setting" aria-label="Меню редактирования карточки" data-card="open-setting">
-                <summary class="setting__header">
+              <details class="card__setting setting" aria-label="Меню редактирования карточки" data-card="open-setting" data-tab-group="vertical">
+                <summary class="setting__header" data-tab-item>
                   <svg class="setting__icon setting__icon--menu" aria-hidden="true">
                     <use href="/sprites.svg#menu-ico"></use>
                   </svg>
@@ -93,7 +92,7 @@
                   </svg>
                 </summary>
 
-                <ul class="setting__list">
+                <ul class="setting__list" inert>
                   <li><button type="button" data-modal-open="edit-title">Изменить заголовок</button></li>
                   <li><button type="button" data-modal-open="edit-flag">Изменить флаг</button></li>
                 </ul>
@@ -104,7 +103,7 @@
       </div>
     </section>
 
-    <dialog class="modal modal--auto" aria-label="Изменить данные автоматически" data-modal="edit-auto">
+    <dialog class="modal modal--auto" aria-label="Изменить данные автоматически" data-modal="edit-auto" data-tab-trap>
       <form class="modal__form" method="dialog">
         <h4 class="modal__title">Изменить данные автоматически</h4>
 
@@ -122,7 +121,7 @@
       </form>
     </dialog>
 
-    <dialog class="modal modal--manual" aria-label="Изменить данные вручную" data-modal="edit-manual">
+    <dialog class="modal modal--manual" aria-label="Изменить данные вручную" data-modal="edit-manual" data-tab-trap>
       <form class="modal__form" method="dialog">
         <h4 class="modal__title">Изменить данные вручную</h4>
 
@@ -155,7 +154,7 @@
       </form>
     </dialog>
 
-    <dialog class="modal modal--rename" aria-label="Изменить заголовок" data-modal="edit-title">
+    <dialog class="modal modal--rename" aria-label="Изменить заголовок" data-modal="edit-title" data-tab-trap>
       <form class="modal__form" method="dialog">
         <h4 class="modal__title">Изменить заголовок</h4>
 
@@ -178,7 +177,7 @@
       </form>
     </dialog>
 
-    <dialog class="modal modal--flags" aria-label="Изменить флаг вручную" data-modal="edit-flag">
+    <dialog class="modal modal--flags" aria-label="Изменить флаг вручную" data-modal="edit-flag" data-tab-trap>
       <div class="modal__form">
         <h4 class="modal__title">Изменить флаг вручную</h4>
 
@@ -191,12 +190,12 @@
 
         <p class="modal__caption" id="flag-list-caption">Выбрать вручную (A-Z)</p>
 
-        <div class="modal__flag-grid" role="region" tabindex="0" aria-labelledby="flag-list-caption">
-          <section class="flag-group" role="region" tabindex="0" aria-label="Страны на букву: A">
+        <div class="modal__flag-grid" role="region" tabindex="0" aria-labelledby="flag-list-caption" data-tab-group="horizontal">
+          <section class="flag-group" role="region" tabindex="0" aria-label="Страны на букву: A" data-tab-group="both">
             <span class="flag-group__letter" aria-hidden="true">А</span>
 
             <ul class="flag-group__list">
-              <li class="flag-group__item">
+              <li class="flag-group__item" data-tab-item>
                 <button class="flag-group__button" type="button" data-flag="#">
                   <svg class="flag-group__icon" aria-hidden="true">
                     <use href="/sprites.svg#flag-ad"></use>
@@ -205,7 +204,7 @@
                 </button>
               </li>
 
-              <li class="flag-group__item">
+              <li class="flag-group__item" data-tab-item>
                 <button class="flag-group__button" type="button" data-flag="#">
                   <svg class="flag-group__icon" aria-hidden="true">
                     <use href="/sprites.svg#flag-ae"></use>
@@ -214,7 +213,7 @@
                 </button>
               </li>
 
-              <li class="flag-group__item">
+              <li class="flag-group__item" data-tab-item>
                 <button class="flag-group__button" type="button" data-flag="#">
                   <svg class="flag-group__icon" aria-hidden="true">
                     <use href="/sprites.svg#flag-af"></use>
@@ -223,7 +222,7 @@
                 </button>
               </li>
 
-              <li class="flag-group__item">
+              <li class="flag-group__item" data-tab-item>
                 <button class="flag-group__button" type="button" data-flag="#">
                   <svg class="flag-group__icon" aria-hidden="true">
                     <use href="/sprites.svg#flag-ag"></use>
@@ -234,11 +233,11 @@
             </ul>
           </section>
 
-          <section class="flag-group" role="region" tabindex="0" aria-label="Страны на букву: A">
+          <section class="flag-group" role="region" tabindex="0" aria-label="Страны на букву: A" data-tab-group="both">
             <span class="flag-group__letter" aria-hidden="true">А</span>
 
             <ul class="flag-group__list">
-              <li class="flag-group__item">
+              <li class="flag-group__item" data-tab-item>
                 <button class="flag-group__button" type="button" data-flag="#">
                   <svg class="flag-group__icon" aria-hidden="true">
                     <use href="/sprites.svg#flag-ad"></use>
@@ -247,7 +246,7 @@
                 </button>
               </li>
 
-              <li class="flag-group__item">
+              <li class="flag-group__item" data-tab-item>
                 <button class="flag-group__button" type="button" data-flag="#">
                   <svg class="flag-group__icon" aria-hidden="true">
                     <use href="/sprites.svg#flag-ae"></use>
@@ -256,7 +255,7 @@
                 </button>
               </li>
 
-              <li class="flag-group__item">
+              <li class="flag-group__item" data-tab-item>
                 <button class="flag-group__button" type="button" data-flag="#">
                   <svg class="flag-group__icon" aria-hidden="true">
                     <use href="/sprites.svg#flag-af"></use>
@@ -265,7 +264,7 @@
                 </button>
               </li>
 
-              <li class="flag-group__item">
+              <li class="flag-group__item" data-tab-item>
                 <button class="flag-group__button" type="button" data-flag="#">
                   <svg class="flag-group__icon" aria-hidden="true">
                     <use href="/sprites.svg#flag-ag"></use>
@@ -276,11 +275,11 @@
             </ul>
           </section>
 
-          <section class="flag-group" role="region" tabindex="0" aria-label="Страны на букву: A">
+          <section class="flag-group" role="region" tabindex="0" aria-label="Страны на букву: A" data-tab-group="both">
             <span class="flag-group__letter" aria-hidden="true">А</span>
 
             <ul class="flag-group__list">
-              <li class="flag-group__item">
+              <li class="flag-group__item" data-tab-item>
                 <button class="flag-group__button" type="button" data-flag="#">
                   <svg class="flag-group__icon" aria-hidden="true">
                     <use href="/sprites.svg#flag-ad"></use>
@@ -289,7 +288,7 @@
                 </button>
               </li>
 
-              <li class="flag-group__item">
+              <li class="flag-group__item" data-tab-item>
                 <button class="flag-group__button" type="button" data-flag="#">
                   <svg class="flag-group__icon" aria-hidden="true">
                     <use href="/sprites.svg#flag-ae"></use>
@@ -298,7 +297,7 @@
                 </button>
               </li>
 
-              <li class="flag-group__item">
+              <li class="flag-group__item" data-tab-item>
                 <button class="flag-group__button" type="button" data-flag="#">
                   <svg class="flag-group__icon" aria-hidden="true">
                     <use href="/sprites.svg#flag-af"></use>
@@ -307,7 +306,7 @@
                 </button>
               </li>
 
-              <li class="flag-group__item">
+              <li class="flag-group__item" data-tab-item>
                 <button class="flag-group__button" type="button" data-flag="#">
                   <svg class="flag-group__icon" aria-hidden="true">
                     <use href="/sprites.svg#flag-ag"></use>
@@ -318,11 +317,11 @@
             </ul>
           </section>
 
-          <section class="flag-group" role="region" tabindex="0" aria-label="Страны на букву: A">
+          <section class="flag-group" role="region" tabindex="0" aria-label="Страны на букву: A" data-tab-group="both">
             <span class="flag-group__letter" aria-hidden="true">А</span>
 
             <ul class="flag-group__list">
-              <li class="flag-group__item">
+              <li class="flag-group__item" data-tab-item>
                 <button class="flag-group__button" type="button" data-flag="#">
                   <svg class="flag-group__icon" aria-hidden="true">
                     <use href="/sprites.svg#flag-ad"></use>
@@ -331,7 +330,7 @@
                 </button>
               </li>
 
-              <li class="flag-group__item">
+              <li class="flag-group__item" data-tab-item>
                 <button class="flag-group__button" type="button" data-flag="#">
                   <svg class="flag-group__icon" aria-hidden="true">
                     <use href="/sprites.svg#flag-ae"></use>
@@ -340,7 +339,7 @@
                 </button>
               </li>
 
-              <li class="flag-group__item">
+              <li class="flag-group__item" data-tab-item>
                 <button class="flag-group__button" type="button" data-flag="#">
                   <svg class="flag-group__icon" aria-hidden="true">
                     <use href="/sprites.svg#flag-af"></use>
@@ -349,7 +348,7 @@
                 </button>
               </li>
 
-              <li class="flag-group__item">
+              <li class="flag-group__item" data-tab-item>
                 <button class="flag-group__button" type="button" data-flag="#">
                   <svg class="flag-group__icon" aria-hidden="true">
                     <use href="/sprites.svg#flag-ag"></use>

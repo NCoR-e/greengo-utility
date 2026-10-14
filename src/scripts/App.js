@@ -3,6 +3,9 @@ let rootElement = document.querySelector('[data-root]');
 let rootSection = rootElement.querySelector('[data-card-list]');
 let activeState = null;
 
+const isVisible = (element) => element.getClientRects().length > 0 && !element.closest('[inert]');
+const isDisabled = (element) => element.disabled === true || element.getAttribute('aria-disabled') === 'true';
+
 const INITIAL_STATE = [
     {
         id: crypto.randomUUID(), type: 'main',
@@ -84,6 +87,60 @@ function toggleModal(root) {
             })
         }
     })
+}
+
+function getParentGroup(element) {
+    return element.parentElement?.closest('[data-tab-group]') ?? null;
+}
+
+function getTabItems(group) {
+    return Array.from(group.querySelectorAll('[data-tab-item]'))
+        .filter((element) =>
+            getParentGroup(element) === group &&
+            isVisible(element) &&
+            !isDisabled(element));
+}
+
+function setActiveItem(group, item) {
+    group.forEach((element) => { element.tabIndex = -1; });
+    item.tabIndex = 0;
+}
+
+function focusManager(root) {
+    root.addEventListener('keyup', (event) => {
+        let step = null;
+        let tagName = document.activeElement.tagName;
+
+        if (event.ctrlKey || event.metaKey) return;
+        if (tagName === 'INPUT' || tagName === 'TEXTAREA' || tagName === 'SELECT') return;
+        if (document.activeElement.isContentEditable) return;
+
+        let activeItem = document.activeElement;
+        if (!activeItem) return;
+
+        let parentGroup = getParentGroup(activeItem);
+        if (!parentGroup) return;
+
+        let childElements = getTabItems(parentGroup);
+        let currentIndex = childElements.indexOf(activeItem);
+        if (currentIndex === -1) return;
+
+        if (event.code === 'PageUp' || event.code === 'PageDown') {
+            switch (event.code) {
+                case 'PageUp': step = 2; break;
+                case 'PageDown': step = -2; break;
+
+                default: return
+            };
+        };
+        
+        let nextIndex = ((currentIndex + step) % childElements.length + childElements.length) % childElements.length;
+        let nextActiveItem = childElements[nextIndex];
+
+        event.preventDefault();
+        setActiveItem(childElements, nextActiveItem);
+        childElements[nextIndex].focus();
+    });
 }
 
 function renderView(data) {
