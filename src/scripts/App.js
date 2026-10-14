@@ -1,7 +1,6 @@
 import '@styles/index.scss';
 let rootElement = document.querySelector('[data-root]');
 let rootSection = rootElement.querySelector('[data-card-list]');
-let modalList = rootElement.querySelectorAll('dialog[data-modal]');
 let activeState = null;
 
 const INITIAL_STATE = [
@@ -30,48 +29,49 @@ const INITIAL_STATE = [
     },
 ];
 
-function getInitialState(storageKey, fallbackState) {
+function getInitState(storageKey, returnedState) {
     let savedState = localStorage.getItem(storageKey);
-    return savedState ? JSON.parse(savedState) : fallbackState;
+    return savedState ? JSON.parse(savedState) : returnedState;
 }
 
-function fabricCard(data, rootEl) {
-    let templateCard = rootEl.querySelector(`template[data-template-card="${data.type}"]`);
+function createCard(data, root) {
+    let templateCard = root.querySelector(`template[data-template-card="${data.type}"]`);
     if (!templateCard) return null;
 
-    let cardElement = templateCard.content.cloneNode(true);
-    let rootElementCard = cardElement.querySelector('[data-card-type]');
+    let createdElementCard = templateCard.content.cloneNode(true);
+    let cardBody = createdElementCard.querySelector('[data-card-type]');
 
-    let titleCard = rootElementCard.querySelector('[data-info="title"]');
-    let iconCard = rootElementCard.querySelector('[data-info="icon"]');
-    let x3PanelCard = rootElementCard.querySelector('[data-button="redirect-panel"]');
+    let cardTitle = cardBody.querySelector('[data-info="title"]');
+    let cardIcon = cardBody.querySelector('[data-info="icon"]');
+    let redirectButton = cardBody.querySelector('[data-button="redirect-panel"]');
 
-    if (titleCard && iconCard && x3PanelCard) {
-        titleCard.textContent = `${data.countryCode.toUpperCase()} ${data.countryName}`;
-        iconCard.setAttribute('href', `./sprites.svg#flag-${data.countryCode.toLowerCase()}`);
-        x3PanelCard.setAttribute('href', data.panelLink);
+    if (cardTitle && cardIcon && redirectButton) {
+        cardTitle.textContent = `${data.countryCode.toUpperCase()} ${data.countryName}`;
+        cardIcon.setAttribute('href', `./sprites.svg#flag-${data.countryCode.toLowerCase()}`);
+        redirectButton.setAttribute('href', data.panelLink);
     }
 
     if (data.type === 'main') {
-        let hostCard = rootElementCard.querySelector('[data-info="host"]');
-        let portCard = rootElementCard.querySelector('[data-info="port"]');
+        let cardHost = cardBody.querySelector('[data-info="host"]');
+        let cardPort = cardBody.querySelector('[data-info="port"]');
 
-        hostCard.after(` ${data.host}`);
-        portCard.after(` ${data.port}`);
+        cardHost.after(` ${data.host}`);
+        cardPort.after(` ${data.port}`);
     }
 
-    return cardElement;
+    return createdElementCard;
 }
 
-function toggleModal(rootEl) {
-    rootEl.addEventListener('click', (e) => {
+function toggleModal(root) {
+    root.addEventListener('click', (e) => {
         let targetCard = e.target.closest('[data-card-type]');
+        let modalsList = rootElement.querySelectorAll('dialog[data-modal]');
 
         if (e.target.dataset.modalOpen) {
             let modalKey = e.target.getAttribute('data-modal-open');
             let settingMenu = targetCard.querySelector('[data-card="open-setting"]');
 
-            modalList.forEach(element => {
+            modalsList.forEach(element => {
                 if (modalKey === element.dataset.modal) {
                     let closeButton = element.querySelector('[data-modal="close"]');
 
@@ -86,9 +86,9 @@ function toggleModal(rootEl) {
     })
 }
 
-function renderingView(data) {
+function renderView(data) {
     data.forEach(element => {
-        const card = fabricCard(element, rootSection);
+        let card = createCard(element, rootSection);
 
         if (card) {
             rootSection.append(card);
@@ -97,15 +97,17 @@ function renderingView(data) {
 }
 
 function initApp() {
-    let state = getInitialState('all_cards', INITIAL_STATE);
+    let state = getInitState('all_cards', INITIAL_STATE);
 
     if (!localStorage.getItem('all_cards')) {
         localStorage.setItem('all_cards', JSON.stringify(state));
     };
 
     activeState = state;
-    renderingView(activeState);
+
+    renderView(activeState);
     toggleModal(rootSection);
+    focusManager(rootElement);
 }
 
 initApp();
